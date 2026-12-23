@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.esamkarm.sofra'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.esamkarm.sofra'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+        // الرابط الثابت: يعرف منه التطبيق عنوان الخادم الحالي
+        buildConfigField 'String', 'BEACON', '"https://links.esamkarm.workers.dev/sofra"'
+    }
+
+    buildFeatures { buildConfig true }
+
+    // مفتاح التوقيع ثابت: كل التحديثات اللاحقة تُثبَّت فوق القديمة دون حذف التطبيق
+    signingConfigs {
+        release {
+            storeFile file('sofra-release.jks')
+            storePassword 'u8M0BYzNbX1wgn8Nystn'
+            keyAlias 'sofra'
+            keyPassword 'u8M0BYzNbX1wgn8Nystn'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

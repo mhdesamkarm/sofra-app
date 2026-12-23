@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="SofraTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#C4531D</item>
+        <item name="android:colorPrimaryDark">#C4531D</item>
+        <item name="android:colorAccent">#C4531D</item>
+        <item name="android:statusBarColor">#C4531D</item>
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+    <color name="bg">#FAF7F2</color>
+    <color name="accent">#C4531D</color>
+</resources>
